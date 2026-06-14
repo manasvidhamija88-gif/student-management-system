@@ -1,0 +1,71 @@
+<div class="container">
+
+  <div class="stats">
+
+    <div class="card">
+      <h3>Total Students</h3>
+      <h1>{{ students.length }}</h1>
+    </div>
+
+    <div class="card">
+      <h3>Active Records</h3>
+      <h1>{{ students.length }}</h1>
+    </div>
+
+  </div>
+
+  <div class="form">
+
+    <input
+      type="text"
+      placeholder="Enter Student Name"
+      [(ngModel)]="studentName">
+
+    <button (click)="addStudent()">
+      Add Student
+    </button>
+
+  </div>
+
+  <input
+    class="search-box"
+    type="text"
+    placeholder="Search Student..."
+    [(ngModel)]="searchText">
+
+  <div class="student-grid">
+
+    <div
+      class="student-card"
+      *ngFor="let student of students; let i = index">
+
+      <div *ngIf="student.name.toLowerCase().includes(searchText.toLowerCase())">
+
+        <h3>{{ student.name }}</h3>
+
+        <p>
+          Added:
+          {{ student.addedDate | date:'dd/MM/yyyy' }}
+        </p>
+
+        <button
+          class="delete-btn"
+          (click)="removeStudent(i)">
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <p
+    class="empty-message"
+    *ngIf="students.length === 0">
+
+    No students available
+
+  </p>
+
+</div>
